@@ -1,0 +1,5 @@
+interface:
+  display_name: "知识随码"
+  short_description: "按需建立组件知识文档，从当前会话增量保存已确认的约束、决策与验证结果"
+policy:
+  allow_implicit_invocation: false
