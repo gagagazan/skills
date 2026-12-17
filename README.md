@@ -1,6 +1,6 @@
 # Skills
 
-两个独立的 Agent 技能：为代码保存关键知识，为非编码事项保持跨聊天协作。
+三个可独立安装的 Agent 技能，涵盖代码知识维护、网络诊断和跨聊天协作。
 
 ## 技能目录
 
@@ -9,6 +9,12 @@
 | 技能 | 用途 | 调用方式 |
 | --- | --- | --- |
 | [knowledge-with-code · 知识随码](skills/engineering/knowledge-with-code/SKILL.md) | 建立或增量维护组件知识，保存约束、设计取舍、变更和验证依据 | 显式调用 |
+
+### Networking · 网络诊断
+
+| 技能 | 用途 | 调用方式 |
+| --- | --- | --- |
+| [clash-node-check · Clash 节点实测](skills/networking/clash-node-check/SKILL.md) | 在 macOS 上用独立 Mihomo 实例逐节点测试下载速度、ChatGPT Dot 和 WebSocket 可达性 | 显式调用 |
 
 ### Productivity · 通用协作
 
@@ -28,6 +34,12 @@ skills/
 │       │   └── openai.yaml
 │       └── references/
 │           └── examples.md
+├── networking/
+│   ├── README.md
+│   └── clash-node-check/
+│       ├── SKILL.md
+│       ├── agents/openai.yaml
+│       └── scripts/probe.py
 └── productivity/
     ├── README.md
     └── non-code-collaboration/
@@ -43,17 +55,18 @@ skills/
 
 ## 使用
 
-安装时，将所需技能的整个目录放入目标 Agent 支持的技能目录，保留文件结构。以使用 `~/.agents/skills/` 的环境为例，安装后的入口分别是 `~/.agents/skills/knowledge-with-code/SKILL.md` 和 `~/.agents/skills/non-code-collaboration/SKILL.md`。已有同名技能时，先比较差异，再按需更新。
+安装时，将所需技能的整个目录放入目标 Agent 支持的技能目录，保留文件结构。以使用 `~/.agents/skills/` 的环境为例，安装后的入口为 `~/.agents/skills/<技能名>/SKILL.md`。已有同名技能时，先比较差异，再按需更新。
 
 在支持 `$skill-name` 的环境中，可以这样调用：
 
 ```text
 $knowledge-with-code 为指定组件建立知识文档，沿用项目现有约定。
 $knowledge-with-code 根据本轮已确认的变化，更新这个组件的知识文档。
+$clash-node-check 只预览待测节点和预计下载量，不运行测速。
 $non-code-collaboration 继续这个事项，先读取当前状态，再讨论尚未确定的问题。
 ```
 
-知识随码在 Codex 中保留仅显式调用的配置。持续协作适用于需要跨聊天接续的任务；首次调用不代表授权创建工作区或记录内容，写入条件见技能正文。
+知识随码和 Clash 节点实测在 Codex 中保留仅显式调用的配置。持续协作适用于需要跨聊天接续的任务；首次调用不代表授权创建工作区或记录内容，写入条件见技能正文。
 
 `references/` 和 `assets/` 从对应技能目录定位；实际项目、事项和成果的位置由用户指定。仓库中的示例是虚构场景，事项模板尚未填写。
 

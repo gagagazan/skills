@@ -1,0 +1,6 @@
+interface:
+  display_name: "Clash 节点实测"
+  short_description: "隔离测试 Clash 节点的真实下载速度和 ChatGPT Dot 网络可达性"
+
+policy:
+  allow_implicit_invocation: false

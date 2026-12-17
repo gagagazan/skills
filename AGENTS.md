@@ -2,7 +2,7 @@
 
 ## 分类与索引
 
-- `skills/engineering/` 保存代码工作技能；`skills/productivity/` 保存通用协作技能。
+- `skills/engineering/` 保存代码工作技能；`skills/networking/` 保存网络诊断技能；`skills/productivity/` 保存通用协作技能。
 - 每个技能位于同名目录中，入口是 `SKILL.md`，frontmatter 中的 `name` 与目录名一致。
 - 新增、移动、重命名或修改技能用途、调用方式时，同步更新根目录 `README.md` 和对应分类的 `README.md`。
 - 有实际技能需要时再添加新分类。
