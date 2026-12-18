@@ -1,6 +1,6 @@
 # Skills
 
-三个可独立安装的 Agent 技能，涵盖代码知识维护、网络诊断和跨聊天协作。
+四个可独立安装的 Agent 技能，涵盖工程诊断、代码知识维护、网络诊断和跨聊天协作。
 
 ## 技能目录
 
@@ -8,6 +8,7 @@
 
 | 技能 | 用途 | 调用方式 |
 | --- | --- | --- |
+| [engineering-guardrails · 七层软件工程诊断与落地](skills/engineering/engineering-guardrails/SKILL.md) | 按收益和代价选择工程实践，用反例验证能否发现目标错误 | 可显式调用，也可由 Agent 按任务匹配 |
 | [knowledge-with-code · 知识随码](skills/engineering/knowledge-with-code/SKILL.md) | 建立或增量维护组件知识，保存约束、设计取舍、变更和验证依据 | 显式调用 |
 
 ### Networking · 网络诊断
@@ -28,6 +29,10 @@
 skills/
 ├── engineering/
 │   ├── README.md
+│   ├── engineering-guardrails/
+│   │   ├── SKILL.md
+│   │   ├── agents/openai.yaml
+│   │   └── references/
 │   └── knowledge-with-code/
 │       ├── SKILL.md
 │       ├── agents/
@@ -60,6 +65,7 @@ skills/
 在支持 `$skill-name` 的环境中，可以这样调用：
 
 ```text
+$engineering-guardrails 对当前项目做七层诊断，按收益和代价排序，先只出方案。
 $knowledge-with-code 为指定组件建立知识文档，沿用项目现有约定。
 $knowledge-with-code 根据本轮已确认的变化，更新这个组件的知识文档。
 $clash-node-check 只预览待测节点和预计下载量，不运行测速。

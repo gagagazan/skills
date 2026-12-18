@@ -1,0 +1,4 @@
+interface:
+  display_name: "七层软件工程诊断与落地"
+  short_description: "从代码设计到运行和评审，按收益与代价选择工程实践，用反例验证效果"
+  default_prompt: "用 $engineering-guardrails 对当前项目做七层诊断，按收益和代价排序，给出最值得做的改动、可复现的反例和暂缓项，先只出方案。"
